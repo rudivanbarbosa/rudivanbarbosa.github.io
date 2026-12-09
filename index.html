@@ -430,6 +430,14 @@
       background: var(--chip);
     }
 
+    /* Duas colunas, cada uma com seus cartões empilhados: cada cartão tem a altura do próprio
+       conteúdo (sem espaço sobrando); o cartão largo (Solvers e modelagem) ocupa as duas no fim */
+    .skill-col {
+      display: grid;
+      gap: 1.5rem;
+      align-content: start;
+    }
+
     @media (min-width: 600px) {
       .skills {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1251,39 +1259,43 @@
       <section>
         <h2 data-en="Technical skills">Competências técnicas</h2>
         <div class="skills">
-          <div class="skill-group">
-            <h3 data-en="Problem classes">Classes de problemas</h3>
-            <ul class="chips" role="list">
-              <li data-en="Linear programming">Programação linear</li>
-              <li data-en="Integer programming">Programação inteira</li>
-              <li data-en="Nonlinear programming">Programação não linear</li>
-              <li data-en="Multi-objective optimization">Otimização multiobjetivo</li>
-            </ul>
+          <div class="skill-col">
+            <div class="skill-group">
+              <h3 data-en="Problem classes">Classes de problemas</h3>
+              <ul class="chips" role="list">
+                <li data-en="Linear programming">Programação linear</li>
+                <li data-en="Integer programming">Programação inteira</li>
+                <li data-en="Nonlinear programming">Programação não linear</li>
+                <li data-en="Multi-objective optimization">Otimização multiobjetivo</li>
+              </ul>
+            </div>
+            <div class="skill-group">
+              <h3 data-en="Solution methods">Métodos de solução</h3>
+              <ul class="chips" role="list">
+                <li data-en="Dynamic programming">Programação dinâmica</li>
+                <li data-en="Dantzig-Wolfe decomposition&amp;nbsp;/ Column generation">Dantzig-Wolfe&nbsp;/ Geração de colunas</li>
+              </ul>
+            </div>
           </div>
-          <div class="skill-group">
-            <h3 data-en="Solution methods">Métodos de solução</h3>
-            <ul class="chips" role="list">
-              <li data-en="Dynamic programming">Programação dinâmica</li>
-              <li data-en="Dantzig-Wolfe decomposition/Column generation">Dantzig-Wolfe/Geração de colunas</li>
-            </ul>
-          </div>
-          <div class="skill-group">
-            <h3 data-en="Metaheuristics">Meta-heurísticas</h3>
-            <ul class="chips" role="list">
-              <li>Genetic Algorithm</li>
-              <li>Greedy Randomized Adaptive Search Procedure</li>
-              <li>Variable Neighborhood Search</li>
-              <li>Iterated Local Search</li>
-              <li>Tabu Search</li>
-            </ul>
-          </div>
-          <div class="skill-group">
-            <h3 data-en="Programming languages">Linguagens de programação</h3>
-            <ul class="chips" role="list">
-              <li>C++</li>
-              <li>C</li>
-              <li>Python</li>
-            </ul>
+          <div class="skill-col">
+            <div class="skill-group">
+              <h3 data-en="Metaheuristics">Meta-heurísticas</h3>
+              <ul class="chips" role="list">
+                <li>Genetic Algorithm</li>
+                <li>Greedy Randomized Adaptive Search Procedure</li>
+                <li>Variable Neighborhood Search</li>
+                <li>Iterated Local Search</li>
+                <li>Tabu Search</li>
+              </ul>
+            </div>
+            <div class="skill-group">
+              <h3 data-en="Programming languages">Linguagens de programação</h3>
+              <ul class="chips" role="list">
+                <li>C++</li>
+                <li>C</li>
+                <li>Python</li>
+              </ul>
+            </div>
           </div>
           <div class="skill-group skill-wide">
             <h3 data-en="Solvers and modeling">Solvers e modelagem</h3>
