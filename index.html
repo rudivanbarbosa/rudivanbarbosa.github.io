@@ -271,53 +271,10 @@
       line-height: 1.5;
     }
 
-    /* Figura interativa: clique escolhe o ponto de partida da descida */
+    /* Figura interativa: clique escolhe o ponto de partida da descida (cursor em cruz indica que é clicável) */
     .descent svg {
       cursor: crosshair;
       touch-action: manipulation;
-    }
-
-    .descent figcaption {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 0.4rem 0.75rem;
-      text-align: center;
-    }
-
-    .replay {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      padding: 0.2rem 0.65rem;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      background: transparent;
-      color: var(--ink);
-      font: inherit;
-      font-size: 0.8125rem;
-      cursor: pointer;
-    }
-
-    .replay:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    .replay:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
-    }
-
-    .replay svg {
-      width: 0.95rem;
-      height: 0.95rem;
-      fill: none;
-      stroke: currentColor;
-      stroke-width: 2;
-      stroke-linecap: round;
-      stroke-linejoin: round;
     }
 
     .contour {
@@ -1288,16 +1245,6 @@
             </g>
             <text class="minlabel" x="243" y="184">x*</text>
           </svg>
-          <figcaption>
-            <span data-en="Click the level curves to pick another starting point.">Clique nas curvas de nível para
-              escolher outro ponto de partida.</span>
-            <button class="replay" type="button">
-              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                <path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4" />
-              </svg>
-              <span data-en="Replay">Repetir</span>
-            </button>
-          </figcaption>
         </figure>
       </header>
 
@@ -1952,7 +1899,6 @@
         start = [x, y];
         drawDescent(start);
       });
-      document.querySelector('.replay').addEventListener('click', function () { drawDescent(start); });
 
       var mq = window.matchMedia('(prefers-color-scheme: dark)');
 
