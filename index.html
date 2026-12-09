@@ -1726,8 +1726,7 @@
 
   <footer>
     <div class="wrap footer-row">
-      <span>© 2026 Rudivan Barbosa<span class="updated"> · <span data-en="Updated">Atualizado em</span>
-          <time datetime="2026-12-09">09/12/2026</time></span></span>
+      <span>© 2026 Rudivan Barbosa</span>
       <span class="footer-motto" lang="la">Nil satis nisi optimum</span>
       <div class="contact">
         <a class="mail" href="mailto:rudivanbarbosa@gmail.com" title="rudivanbarbosa@gmail.com">
@@ -1834,22 +1833,7 @@
           });
         });
         langBtns.forEach(function (b) { b.setAttribute('aria-pressed', (b.dataset.lang === 'en') === en ? 'true' : 'false'); });
-        formatUpdated(en);
         revealActiveTab();
-      }
-      // Última atualização: o GitHub Pages informa a data da publicação (Last-Modified).
-      // Sem essa informação o navegador devolve a hora atual; nesse caso fica a data escrita no HTML.
-      var updated = document.querySelector('.updated time');
-      var lm = new Date(document.lastModified);
-      if (!isNaN(lm) && Date.now() - lm > 60000) {
-        var pad = function (n) { return (n < 10 ? '0' : '') + n; };
-        updated.setAttribute('datetime', lm.getFullYear() + '-' + pad(lm.getMonth() + 1) + '-' + pad(lm.getDate()));
-      }
-      function formatUpdated(en) {
-        var d = new Date(updated.getAttribute('datetime') + 'T12:00:00');
-        updated.textContent = en
-          ? d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })
-          : d.toLocaleDateString('pt-BR');
       }
 
       // Copiar e-mail: usa a área de transferência; se não houver permissão, seleciona o texto de outro jeito
