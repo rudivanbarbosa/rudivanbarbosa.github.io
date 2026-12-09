@@ -52,6 +52,7 @@
       --bg: #F4F6F8;
       --ink: #101828;
       --muted: #566174;
+      --ink-soft: #344054;
       --line: #D3DAE4;
       --chip: #E3E8EF;
       --contour: #B4BFD0;
@@ -80,6 +81,7 @@
         --bg: #0E1320;
         --ink: #E8ECF4;
         --muted: #9AA6BA;
+        --ink-soft: #CBD3E0;
         --line: #252F47;
         --chip: #1A2236;
         --contour: #2B3753;
@@ -92,6 +94,7 @@
       --bg: #0E1320;
       --ink: #E8ECF4;
       --muted: #9AA6BA;
+      --ink-soft: #CBD3E0;
       --line: #252F47;
       --chip: #1A2236;
       --contour: #2B3753;
@@ -411,6 +414,11 @@
     dt {
       color: var(--muted);
       font-size: 0.9375rem;
+    }
+
+    /* Nome do curso (primeira linha de cada formação) em cinza-escuro, mais forte que os demais rótulos */
+    #academico .row:first-child dt {
+      color: var(--ink-soft);
     }
 
     dd {
