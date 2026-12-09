@@ -12,8 +12,17 @@
     try {
       var t = localStorage.getItem('theme');
       if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
-      if (localStorage.getItem('lang') === 'en') document.documentElement.dataset.lang = 'en';
     } catch (e) { }
+    // Idioma: o escolhido no botão; na primeira visita, o do navegador (robôs de busca ficam no português)
+    (function () {
+      var l = null;
+      try { l = localStorage.getItem('lang'); } catch (e) { }
+      if (!l && !/bot|crawl|spider|slurp/i.test(navigator.userAgent)) {
+        var nl = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+        if (nl && !/^pt\b/i.test(nl)) l = 'en';
+      }
+      if (l === 'en') document.documentElement.dataset.lang = 'en';
+    })();
   </script>
   <style>
     :root {
@@ -26,6 +35,8 @@
       --accent: #2438C9;
       --min: #D6336C;
       --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+      /* altura do menu fixo; o script atualiza com a altura real */
+      --nav-h: 4.25rem;
       --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     }
 
@@ -198,15 +209,10 @@
       stroke-linejoin: round;
     }
 
-    /* Links e botão de currículo: o botão fica centralizado sob a linha de links */
-    .profile-links {
-      width: fit-content;
-      max-width: 100%;
-    }
-
+    /* Links e botão de currículo: o botão fica alinhado à esquerda, como o resto do texto */
     .cv {
       display: flex;
-      justify-content: center;
+      justify-content: flex-start;
       margin-top: 1.25rem;
     }
 
@@ -328,6 +334,11 @@
       }
     }
 
+    /* A linha do menu já separa o topo: a primeira seção de cada aba não repete a borda */
+    .tab > section:first-child {
+      border-top: 0;
+    }
+
     h2 {
       margin: 0;
       font-family: var(--serif);
@@ -447,6 +458,7 @@
     }
 
     .tabs {
+      position: relative;
       display: flex;
       flex-wrap: wrap;
       gap: 0 1.75rem;
@@ -466,7 +478,7 @@
 
     .tabs a[aria-current="page"] {
       color: var(--ink);
-      border-bottom-color: var(--contour);
+      border-bottom-color: var(--accent);
     }
 
     .nav-tools {
@@ -475,14 +487,18 @@
       margin-left: auto;
     }
 
-    .lang-toggle {
+    /* Idioma: BR | EN, com o idioma ativo destacado */
+    .lang-switch {
       display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
       height: 2.25rem;
-      padding: 0 0.7rem;
       border: 1px solid var(--line);
       border-radius: 8px;
+    }
+
+    .lang-switch button {
+      padding: 0 0.65rem;
+      border: 0;
+      border-radius: 7px 0 0 7px;
       background: transparent;
       color: var(--muted);
       font: inherit;
@@ -492,31 +508,26 @@
       cursor: pointer;
     }
 
-    .lang-toggle:hover {
+    .lang-switch button+button {
+      border-left: 1px solid var(--line);
+      border-radius: 0 7px 7px 0;
+    }
+
+    .lang-switch button:hover {
       color: var(--ink);
     }
 
-    .flag {
-      flex: none;
-      width: 1.25rem;
-      height: 0.875rem;
-      border-radius: 2px;
-      box-shadow: 0 0 0 1px rgba(128, 128, 128, 0.35);
+    .lang-switch button[aria-pressed="true"] {
+      background: var(--chip);
+      color: var(--ink);
     }
 
-    .lang-toggle .flag-us,
-    .lang-toggle .code-en,
-    :root[data-lang="en"] .lang-toggle .flag-br,
-    :root[data-lang="en"] .lang-toggle .code-br {
-      display: none;
-    }
-
-    :root[data-lang="en"] .lang-toggle .flag-us {
-      display: block;
-    }
-
-    :root[data-lang="en"] .lang-toggle .code-en {
-      display: inline;
+    /* Foco pelo teclado nos botões, igual ao dos links */
+    .lang-switch button:focus-visible,
+    .theme-toggle:focus-visible,
+    .to-top:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
     }
 
     .lang-note {
@@ -595,8 +606,34 @@
       border-bottom: 1px solid var(--line);
     }
 
+    /* Autores, tipo, local e ano de cada artigo */
+    .pubs .pub-authors {
+      margin: 0.35rem 0 0;
+      font-size: 0.9375rem;
+    }
+
+    .pubs .pub-venue {
+      margin: 0.2rem 0 0;
+      color: var(--muted);
+      font-size: 0.9375rem;
+    }
+
+    .pub-type {
+      display: inline-block;
+      margin-right: 0.35rem;
+      padding: 0.05rem 0.55rem;
+      border-radius: 999px;
+      background: var(--chip);
+      color: var(--ink);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      vertical-align: 0.1em;
+    }
+
     .pubs .abstract {
-      margin: 0.5rem 0 0;
+      margin: 0.6rem 0 0;
       color: var(--muted);
       font-size: 0.9375rem;
       line-height: 1.6;
@@ -641,7 +678,7 @@
       /* Logos acompanham a rolagem enquanto a descrição do cargo está na tela */
       .side {
         position: sticky;
-        top: 1.5rem;
+        top: calc(var(--nav-h) + 1.5rem);
         align-self: start;
       }
     }
@@ -782,84 +819,103 @@
       height: auto;
     }
 
-    /* Botão de menu (três linhas): só aparece no celular */
-    .menu-toggle {
-      display: none;
+    /* Botão de voltar ao topo: aparece depois de rolar a página */
+    .to-top {
+      position: fixed;
+      right: clamp(1rem, 3vw, 1.5rem);
+      bottom: 4.5rem;
+      z-index: 11;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.75rem;
+      height: 2.75rem;
+      padding: 0;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--bg);
+      color: var(--ink);
+      box-shadow: 0 6px 18px -8px rgba(0, 0, 0, 0.35);
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(0.5rem);
+      transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
     }
 
-    /* Celular: abas viram um menu suspenso e o rodapé sai do modo fixo (não afeta telas ≥ 820px) */
+    .to-top.show {
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+    }
+
+    .to-top:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .to-top svg {
+      width: 1.25rem;
+      height: 1.25rem;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .to-top {
+        transition: none;
+      }
+    }
+
+    /* Celular: abas roláveis na horizontal e rodapé fora do modo fixo (não afeta telas ≥ 820px) */
     @media (max-width: 819px) {
       .nav .wrap {
         flex-wrap: nowrap;
-        padding-block: 0.6rem;
-      }
-
-      .menu-toggle {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        width: 2.25rem;
-        height: 2.25rem;
-        margin-left: -0.4rem;
-        padding: 0;
-        border: 0;
-        border-radius: 8px;
-        background: transparent;
-        color: var(--ink);
-        cursor: pointer;
-      }
-
-      .menu-toggle:focus-visible {
-        outline: 2px solid var(--accent);
-      }
-
-      .menu-toggle svg {
-        width: 1.5rem;
-        height: 1.5rem;
-        fill: none;
-        stroke: currentColor;
-        stroke-width: 2;
-        stroke-linecap: round;
-      }
-
-      .menu-toggle .i-close,
-      .nav.menu-open .menu-toggle .i-menu {
-        display: none;
-      }
-
-      .nav.menu-open .menu-toggle .i-close {
-        display: block;
+        gap: 0.75rem;
       }
 
       .tabs {
-        display: none;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        right: 0;
-        flex-direction: column;
-        padding: 0.25rem clamp(1.25rem, 5vw, 3rem) 0.75rem;
-        background: var(--bg);
-        border-bottom: 1px solid var(--line);
-        box-shadow: 0 12px 24px -16px rgba(0, 0, 0, 0.35);
+        flex: 1;
+        min-width: 0;
+        flex-wrap: nowrap;
+        gap: 1.25rem;
+        overflow-x: auto;
+        scrollbar-width: none;
       }
 
-      .nav.menu-open .tabs {
-        display: flex;
+      .tabs::-webkit-scrollbar {
+        display: none;
+      }
+
+      /* Esmaecimento na borda indica que há mais abas para rolar */
+      .tabs.fade-r {
+        -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 2rem), transparent);
+        mask-image: linear-gradient(to right, #000 calc(100% - 2rem), transparent);
+      }
+
+      .tabs.fade-l {
+        -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 2rem), transparent);
+        mask-image: linear-gradient(to left, #000 calc(100% - 2rem), transparent);
+      }
+
+      .tabs.fade-l.fade-r {
+        -webkit-mask-image: linear-gradient(to right, transparent, #000 2rem, #000 calc(100% - 2rem), transparent);
+        mask-image: linear-gradient(to right, transparent, #000 2rem, #000 calc(100% - 2rem), transparent);
       }
 
       .tabs a {
-        padding-block: 0.75rem;
-        border-bottom: 1px solid var(--line);
+        flex: none;
+        padding-block: 1rem 0.75rem;
+        border-bottom-width: 3px;
+        font-size: 0.9375rem;
+        white-space: nowrap;
       }
 
-      .tabs a:last-child {
-        border-bottom: 0;
-      }
-
-      .tabs a[aria-current="page"] {
-        border-bottom-color: var(--line);
-        font-weight: 600;
+      .to-top {
+        bottom: 1.25rem;
       }
 
       footer {
@@ -977,60 +1033,19 @@
   </svg>
   <nav class="nav" aria-label="Seções" data-en-aria-label="Sections">
     <div class="wrap">
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="tabs"
-        aria-label="Abrir menu de seções" title="Menu" data-en-aria-label="Open sections menu">
-        <svg class="i-menu" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M5 7h14M5 12h14M5 17h14" />
-        </svg>
-        <svg class="i-close" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M6 6l12 12M18 6 6 18" />
-        </svg>
-      </button>
       <div class="tabs" id="tabs">
-        <a href="#inicio" data-tab="inicio" data-en="Home">Página inicial</a>
-        <a href="#academico" data-tab="academico" data-en="Academic profile">Perfil acadêmico</a>
-        <a href="#profissional" data-tab="profissional" data-en="Professional profile">Perfil profissional</a>
-        <a href="#artigos" data-tab="artigos" data-en="Published papers">Artigos publicados</a>
+        <a href="#inicio" data-tab="inicio" data-en="Home">Início</a>
+        <a href="#academico" data-tab="academico" data-en="Education">Formação</a>
+        <a href="#profissional" data-tab="profissional" data-en="Experience">Experiência</a>
+        <a href="#artigos" data-tab="artigos" data-en="Publications">Publicações</a>
       </div>
       <div class="nav-tools">
-        <button class="lang-toggle" type="button" aria-label="Mudar idioma para inglês" title="Mudar idioma"
-          data-en-aria-label="Switch language to Portuguese" data-en-title="Switch language">
-          <svg class="flag flag-br" viewBox="0 0 20 14" aria-hidden="true">
-            <rect width="20" height="14" fill="#009B3A" />
-            <path d="M10 1.6 18 7l-8 5.4L2 7z" fill="#FEDF00" />
-            <circle cx="10" cy="7" r="3.1" fill="#002776" />
-            <path d="M6.95 6.3c2.5-.6 4.7-.2 6.2 1" fill="none" stroke="#fff" stroke-width=".55" />
-          </svg>
-          <svg class="flag flag-us" viewBox="0 0 20 14" aria-hidden="true">
-            <rect width="20" height="14" fill="#fff" />
-            <path fill="#B22234"
-              d="M0 0h20v1.08H0zM0 2.15h20v1.08H0zM0 4.31h20v1.08H0zM0 6.46h20v1.08H0zM0 8.62h20v1.08H0zM0 10.77h20v1.08H0zM0 12.92h20V14H0z" />
-            <rect width="8.4" height="7.54" fill="#3C3B6E" />
-            <g fill="#fff">
-              <circle cx="1.2" cy="1.1" r=".32" />
-              <circle cx="2.9" cy="1.1" r=".32" />
-              <circle cx="4.6" cy="1.1" r=".32" />
-              <circle cx="6.3" cy="1.1" r=".32" />
-              <circle cx="2.05" cy="2.5" r=".32" />
-              <circle cx="3.75" cy="2.5" r=".32" />
-              <circle cx="5.45" cy="2.5" r=".32" />
-              <circle cx="7.15" cy="2.5" r=".32" />
-              <circle cx="1.2" cy="3.9" r=".32" />
-              <circle cx="2.9" cy="3.9" r=".32" />
-              <circle cx="4.6" cy="3.9" r=".32" />
-              <circle cx="6.3" cy="3.9" r=".32" />
-              <circle cx="2.05" cy="5.3" r=".32" />
-              <circle cx="3.75" cy="5.3" r=".32" />
-              <circle cx="5.45" cy="5.3" r=".32" />
-              <circle cx="7.15" cy="5.3" r=".32" />
-              <circle cx="1.2" cy="6.7" r=".32" />
-              <circle cx="2.9" cy="6.7" r=".32" />
-              <circle cx="4.6" cy="6.7" r=".32" />
-              <circle cx="6.3" cy="6.7" r=".32" />
-            </g>
-          </svg>
-          <span class="code-br">BR</span><span class="code-en">EN</span>
-        </button>
+        <div class="lang-switch" role="group" aria-label="Idioma" data-en-aria-label="Language">
+          <button type="button" data-lang="pt" lang="pt-BR" aria-pressed="true" aria-label="Português"
+            title="Português">BR</button>
+          <button type="button" data-lang="en" lang="en" aria-pressed="false" aria-label="English"
+            title="English">EN</button>
+        </div>
         <button class="theme-toggle" type="button" aria-label="Alternar entre modo claro e escuro" title="Alternar tema"
           data-en-aria-label="Toggle between light and dark mode" data-en-title="Toggle theme">
           <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true">
@@ -1487,6 +1502,8 @@
               target="_blank" rel="noopener noreferrer">Dimensionamento e sequenciamento de
               lotes da produção: insights de uma revisão sistemática da literatura e análise bibliométrica</a><span
               class="lang-note" data-en="(in Portuguese)"></span>
+            <p class="pub-authors">L. T. M. Ribeiro, R. P. Barbosa, A. C. Gomes Júnior, H. C. Gomes, A. L. Silva</p>
+            <p class="pub-venue"><span class="pub-type" data-en="Conference">Congresso</span> <span data-en="Brazilian National Meeting of Production Engineering (ENEGEP)">Encontro Nacional de Engenharia de Produção (ENEGEP)</span>, 2024.</p>
             <p class="abstract"
               data-en="This study investigates production lot-sizing and scheduling strategies, using a dual methodological approach of systematic review and bibliometric analysis. It aims to uncover efficient and emerging methods, following the PRISMA protocol to ensure a rigorous analysis.">
               Este estudo investiga as estratégias de dimensionamento e sequenciamento da produção, utilizando uma
@@ -1497,6 +1514,8 @@
             <a href="https://doi.org/10.5220/0011852200003467" target="_blank" rel="noopener noreferrer">Mammography
               Unit Location: Reconciling Maximum Coverage
               and Budgetary Constraints</a>
+            <p class="pub-authors">R. P. Barbosa, M. J. F. Souza, G. Miranda Junior</p>
+            <p class="pub-venue"><span class="pub-type" data-en="Conference">Congresso</span> 25th International Conference on Enterprise Information Systems (ICEIS), 2023, <span data-en="pp. 187–194.">p. 187–194.</span></p>
             <p class="abstract"
               data-en="This work addresses the Bi-objective Mammography Unit Location-Allocation Problem. The problem consists of allocating mammography units subject to two objectives, while respecting capacity constraints on the number of exams each machine can perform and a maximum travel distance for care. The first objective function maximizes the coverage of the exams performed by the allocated mammography machines, while the second minimizes the total number of machines used. We introduce a bi-objective mixed-integer linear programming model to represent the problem and apply the weighted-sum and ε-constraint methods to solve it.">
               Este trabalho aborda o Problema Biobjetivo de Localização e Alocação de Unidades de Mamografia. O problema
@@ -1513,6 +1532,8 @@
               rel="noopener noreferrer">Um novo modelo para o problema de dimensionamento e
               sequenciamento de lotes com aceitação de pedidos</a><span class="lang-note"
               data-en="(in Portuguese)"></span>
+            <p class="pub-authors">R. P. Barbosa, L. T. M. Ribeiro</p>
+            <p class="pub-venue"><span class="pub-type" data-en="Conference">Congresso</span> <span data-en="55th Brazilian Symposium on Operations Research (SBPO)">LV Simpósio Brasileiro de Pesquisa Operacional (SBPO)</span>, 2023.</p>
             <p class="abstract"
               data-en="This paper presents a new mixed-integer programming model for the lot-sizing and scheduling problem with order acceptance. Customer demands are aggregated into orders, which may or may not be accepted and must be delivered within a time window. Items are perishable and may remain in inventory for a limited time (shelf life). The objective is to maximize the profit from the orders fulfilled, net of inventory and machine setup costs.">
               Este artigo apresenta um novo modelo de programação inteira mista para o problema de dimensionamento e
@@ -1528,6 +1549,8 @@
               rel="noopener noreferrer">Um modelo para o problema de dimensionamento e
               sequenciamento de lotes com aceitação de pedidos</a><span class="lang-note"
               data-en="(in Portuguese)"></span>
+            <p class="pub-authors">R. P. Barbosa, W. A. O. Soler, M. O. Santos</p>
+            <p class="pub-venue"><span class="pub-type" data-en="Conference">Congresso</span> <span data-en="51st Brazilian Symposium on Operations Research (SBPO)">LI Simpósio Brasileiro de Pesquisa Operacional (SBPO)</span>, 2019.</p>
             <p class="abstract"
               data-en="This work presents a mixed-integer programming model for the lot-sizing and scheduling problem integrated with order acceptance, accounting for the age of items in inventory. In this problem, customer demands are aggregated into orders, which may or may not be accepted. Orders must be delivered within a time window. Items are perishable and may remain in inventory for a limited time (shelf life). The objective is to maximize the profit from the orders fulfilled, net of inventory and machine setup costs. Two constructive heuristics were developed to solve the problem.">
               Este trabalho apresenta um modelo de programação inteira mista para o problema de dimensionamento e
@@ -1543,6 +1566,13 @@
     </div>
 
   </main>
+
+  <button class="to-top" type="button" aria-label="Voltar ao topo" title="Voltar ao topo"
+    data-en-aria-label="Back to top" data-en-title="Back to top">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 19V5M6 11l6-6 6 6" />
+    </svg>
+  </button>
 
   <footer>
     <div class="wrap footer-row">
@@ -1566,6 +1596,26 @@
     (function () {
       var tabs = document.querySelectorAll('.tab');
       var links = document.querySelectorAll('[data-tab]');
+      var tabBar = document.querySelector('.tabs');
+
+      // Celular: as abas rolam na horizontal; a borda esmaece quando há mais abas daquele lado
+      function updateTabFade() {
+        var max = tabBar.scrollWidth - tabBar.clientWidth;
+        tabBar.classList.toggle('fade-l', tabBar.scrollLeft > 1);
+        tabBar.classList.toggle('fade-r', tabBar.scrollLeft < max - 1);
+      }
+      // Rola a barra até a aba ativa, se ela estiver fora da área visível
+      function revealActiveTab() {
+        var a = tabBar.querySelector('[aria-current="page"]');
+        if (!a) return;
+        var left = a.offsetLeft, right = left + a.offsetWidth;
+        if (left < tabBar.scrollLeft || right > tabBar.scrollLeft + tabBar.clientWidth)
+          tabBar.scrollLeft = left - (tabBar.clientWidth - a.offsetWidth) / 2;
+        updateTabFade();
+      }
+      tabBar.addEventListener('scroll', updateTabFade, { passive: true });
+      window.addEventListener('resize', revealActiveTab);
+
       function show() {
         var id = location.hash.slice(1) || 'inicio';
         if (!document.getElementById(id) || !document.getElementById(id).classList.contains('tab')) id = 'inicio';
@@ -1575,22 +1625,31 @@
           else a.removeAttribute('aria-current');
         });
         window.scrollTo(0, 0);
+        revealActiveTab();
       }
       window.addEventListener('hashchange', show);
       show();
-      // Menu do celular: as três linhas abrem/fecham a lista de seções
       var nav = document.querySelector('.nav');
-      var menuBtn = document.querySelector('.menu-toggle');
-      function setMenu(open) {
-        nav.classList.toggle('menu-open', open);
-        menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      }
-      menuBtn.addEventListener('click', function () { setMenu(!nav.classList.contains('menu-open')); });
-      links.forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
-      document.addEventListener('click', function (e) { if (!nav.contains(e.target)) setMenu(false); });
-      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+
+      // Botão de voltar ao topo: aparece depois de rolar mais de uma tela
+      var toTop = document.querySelector('.to-top');
+      var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      function updateToTop() { toTop.classList.toggle('show', window.scrollY > window.innerHeight); }
+      window.addEventListener('scroll', updateToTop, { passive: true });
+      updateToTop();
+      toTop.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+        var current = tabBar.querySelector('[aria-current="page"]');
+        if (current) current.focus({ preventScroll: true });
+      });
 
       var root = document.documentElement;
+
+      // Altura real do menu fixo (muda com o idioma e a largura da tela); usada pelos logos que acompanham a rolagem
+      function setNavH() { root.style.setProperty('--nav-h', nav.offsetHeight + 'px'); }
+      if (window.ResizeObserver) new ResizeObserver(setNavH).observe(nav);
+      else window.addEventListener('resize', setNavH);
+      setNavH();
 
       // Idioma: o texto em português fica no HTML; a tradução está nos atributos data-en*
       var attrs = ['alt', 'aria-label', 'title', 'content', 'href'];
@@ -1610,20 +1669,58 @@
             el.setAttribute(a, el.getAttribute(en ? 'data-en-' + a : 'data-pt-' + a));
           });
         });
+        langBtns.forEach(function (b) { b.setAttribute('aria-pressed', (b.dataset.lang === 'en') === en ? 'true' : 'false'); });
+        revealActiveTab();
       }
+      // Seletor BR | EN
+      var langBtns = document.querySelectorAll('.lang-switch button');
       setLang(root.dataset.lang === 'en' ? 'en' : 'pt');
-      document.querySelector('.lang-toggle').addEventListener('click', function () {
-        var next = root.dataset.lang === 'en' ? 'pt' : 'en';
-        setLang(next);
-        try { localStorage.setItem('lang', next); } catch (e) { }
+      langBtns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          setLang(b.dataset.lang);
+          try { localStorage.setItem('lang', b.dataset.lang); } catch (e) { }
+        });
       });
 
       var mq = window.matchMedia('(prefers-color-scheme: dark)');
+
+      // Imagens SVG: dentro de <img> elas só enxergam o tema do sistema (prefers-color-scheme).
+      // Quando o tema escolhido no botão é diferente do sistema, carrega o SVG e força o tema escolhido.
+      var svgImgs = document.querySelectorAll('img[src$=".svg"]');
+      var svgText = {}, svgUrl = {};
+      function themedSrc(src, dark) {
+        var key = src + (dark ? '#dark' : '#light');
+        if (svgUrl[key]) return Promise.resolve(svgUrl[key]);
+        var text = svgText[src] || (svgText[src] = fetch(src).then(function (r) {
+          if (!r.ok) throw new Error(r.status);
+          return r.text();
+        }));
+        return text.then(function (t) {
+          t = t.replace(/@media\s*\(prefers-color-scheme:\s*dark\)/g, dark ? '@media all' : '@media not all');
+          return (svgUrl[key] = URL.createObjectURL(new Blob([t], { type: 'image/svg+xml' })));
+        });
+      }
+      function applyImgTheme() {
+        var forced = root.dataset.theme;
+        var differs = forced && (forced === 'dark') !== mq.matches;
+        svgImgs.forEach(function (img) {
+          var orig = img.dataset.src || (img.dataset.src = img.getAttribute('src'));
+          if (!differs) { if (img.getAttribute('src') !== orig) img.src = orig; return; }
+          themedSrc(orig, forced === 'dark').then(function (url) {
+            // ignora se o tema mudou de novo enquanto o arquivo carregava
+            if (root.dataset.theme === forced) img.src = url;
+          }).catch(function () { });
+        });
+      }
+      if (mq.addEventListener) mq.addEventListener('change', applyImgTheme);
+      applyImgTheme();
+
       document.querySelector('.theme-toggle').addEventListener('click', function () {
         var dark = root.dataset.theme ? root.dataset.theme === 'dark' : mq.matches;
         var next = dark ? 'light' : 'dark';
         root.dataset.theme = next;
         try { localStorage.setItem('theme', next); } catch (e) { }
+        applyImgTheme();
       });
     })();
   </script>
