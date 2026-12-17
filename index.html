@@ -842,24 +842,6 @@
       }
     }
 
-    /* Condições KKT no canto inferior esquerdo, com a mesma largura da imagem lateral
-       (só em telas largas e altas o bastante para a fórmula ficar legível e não encostar na imagem) */
-    .kkt {
-      display: none;
-    }
-
-    @media (min-width: 1600px) and (min-height: 47rem) {
-      .kkt {
-        display: block;
-        position: fixed;
-        left: 1.5rem;
-        bottom: 5rem;
-        width: min(20rem, calc((100vw - 64rem) / 2 - 2.5rem));
-        height: auto;
-        /* cor e negrito da fórmula ficam no próprio img/kkt.svg */
-      }
-    }
-
     footer {
       position: sticky;
       bottom: 0;
@@ -1127,8 +1109,6 @@
   <img class="margin-img margin-right" src="img/localizacao-alocacao.svg" width="360" height="400" loading="lazy"
     alt="Rede com quatro facilidades e os pontos de demanda atendidos por cada uma."
     data-en-alt="Network with four facilities and the demand points served by each one.">
-  <img class="kkt" src="img/kkt.svg" width="197" height="76" loading="lazy"
-    alt="Condições de Karush-Kuhn-Tucker (KKT)." data-en-alt="Karush-Kuhn-Tucker (KKT) conditions.">
   <nav class="nav" aria-label="Seções" data-en-aria-label="Sections">
     <div class="wrap">
       <div class="tabs" id="tabs">
@@ -1944,7 +1924,7 @@
         svgImgs.forEach(function (img) {
           var orig = img.dataset.src || (img.dataset.src = img.getAttribute('src'));
           if (!differs) { if (img.getAttribute('src') !== orig) img.src = orig; return; }
-          // imagens ocultas nesta largura de tela (laterais e fórmula KKT) não são baixadas à toa
+          // imagens laterais ocultas nesta largura de tela não são baixadas à toa
           if (getComputedStyle(img).display === 'none') return;
           themedSrc(orig, forced === 'dark').then(function (url) {
             // ignora se o tema mudou de novo enquanto o arquivo carregava
@@ -1954,10 +1934,8 @@
       }
       if (mq.addEventListener) {
         mq.addEventListener('change', applyImgTheme);
-        // quando a tela fica larga o bastante para mostrar as imagens laterais e a fórmula
-        ['(min-width: 1400px)', '(min-width: 1600px) and (min-height: 47rem)'].forEach(function (q) {
-          window.matchMedia(q).addEventListener('change', applyImgTheme);
-        });
+        // quando a tela fica larga o bastante para mostrar as imagens laterais
+        window.matchMedia('(min-width: 1400px)').addEventListener('change', applyImgTheme);
       }
       applyImgTheme();
 
