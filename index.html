@@ -1876,6 +1876,17 @@
         });
       });
 
+      // Título da aba rolando como letreiro (parado se o sistema pede menos movimento)
+      var titleEl = document.querySelector('title');
+      var titlePos = 0;
+      setInterval(function () {
+        if (reduceMotion.matches) return;
+        var en = root.dataset.lang === 'en';
+        var text = titleEl.getAttribute(en ? 'data-en' : 'data-pt') + '   •   ';
+        titlePos = (titlePos + 1) % text.length;
+        document.title = text.slice(titlePos) + text.slice(0, titlePos);
+      }, 300);
+
       // Figura: descida mais íngreme com busca linear exata em f(x, y) = x²/A + y²,
       // cujas curvas de nível são as elipses desenhadas (rx/ry = 1,65, então A = 1,65²)
       var fig = document.querySelector('.descent svg');
