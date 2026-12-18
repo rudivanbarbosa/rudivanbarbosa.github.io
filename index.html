@@ -144,38 +144,120 @@
       border-radius: 2px;
     }
 
-    /* Abertura */
-    .hero {
-      display: grid;
-      gap: 2.5rem;
+    /* Largura das partes que ocupam a tela toda (menu, Início e rodapé) */
+    .wrap-wide {
+      max-width: 120rem;
+      margin: 0 auto;
+      padding-inline: clamp(1.25rem, 4vw, 4.5rem);
+    }
+
+    /* Texto só para leitores de tela e buscadores */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      padding: 0;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Abertura: faixa com as três figuras, da altura das curvas de nível */
+    .home {
+      --art-h: clamp(11rem, 21vw, 18.75rem);
+      padding-top: clamp(1.25rem, 3vw, 2rem);
+    }
+
+    .art {
+      display: flex;
       align-items: center;
-      padding-block: clamp(3rem, 9vw, 6rem);
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .art img {
+      display: block;
+      width: auto;
+      height: var(--art-h);
+    }
+
+    .art .descent svg {
+      width: auto;
+      height: var(--art-h);
+      max-width: 100%;
+      margin: 0;
+    }
+
+    .rule {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.25rem 1.5rem;
+      margin-top: 1.5rem;
+      padding-top: 0.75rem;
+      border-top: 2px solid var(--ink);
+      color: var(--muted);
+      font-size: 0.8125rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .intro {
+      display: grid;
+      gap: 2.5rem 4rem;
+      padding-block: clamp(2.5rem, 5vw, 4.5rem);
+    }
+
+    .objective {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.8125rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .objective b {
+      display: block;
+      margin-bottom: 0.4rem;
+      color: var(--ink);
+      font-family: var(--serif);
+      font-size: clamp(2.5rem, 2rem + 1.5vw, 3.5rem);
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      text-transform: none;
     }
 
     @media (min-width: 820px) {
-      .hero {
-        grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      .intro {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 38.75rem);
       }
     }
 
-    h1 {
-      margin: 0 0 1.25rem;
-      font-family: var(--serif);
-      font-weight: 600;
-      font-size: clamp(2.75rem, 7vw + 0.5rem, 5rem);
-      line-height: 1.02;
-      letter-spacing: -0.015em;
-    }
+    /* Celular: só as curvas de nível, na largura da tela */
+    @media (max-width: 819px) {
+      .art {
+        justify-content: center;
+      }
 
-    h1 span {
-      display: block;
+      .art img {
+        display: none;
+      }
+
+      .art .descent svg {
+        width: 100%;
+        max-width: 26rem;
+        height: auto;
+      }
     }
 
     .role {
       margin: 0 0 1rem;
       font-family: var(--serif);
-      font-size: 1.375rem;
-      line-height: 1.35;
+      font-size: clamp(1.375rem, 1.1rem + 0.7vw, 1.875rem);
+      line-height: 1.3;
     }
 
     .lead {
@@ -425,59 +507,42 @@
       margin: 0;
     }
 
-    /* Competências técnicas: grupos em duas colunas, itens como chips */
-    .skills {
+    /* Competências técnicas: uma linha por grupo, rótulo à esquerda */
+    .skill-list {
+      margin: 2.75rem 0 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .skill-list div {
       display: grid;
-      gap: 1.5rem;
-      max-width: 46rem;
+      gap: 0.25rem 1rem;
+      padding-block: 0.9rem;
+      border-bottom: 1px solid var(--line);
     }
 
-    .skill-group {
-      padding: 1.5rem;
-      border-radius: 24px;
-      background: var(--chip);
-    }
-
-    /* Duas colunas, cada uma com seus cartões empilhados: cada cartão tem a altura do próprio
-       conteúdo (sem espaço sobrando); o cartão largo (Solvers e modelagem) ocupa as duas no fim */
-    .skill-col {
-      display: grid;
-      gap: 1.5rem;
-      align-content: start;
-    }
-
-    @media (min-width: 600px) {
-      .skills {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      .skill-wide {
-        grid-column: 1 / -1;
+    @media (min-width: 560px) {
+      .skill-list div {
+        grid-template-columns: 11rem minmax(0, 1fr);
       }
     }
 
-    .skills h3 {
-      margin: 0 0 0.75rem;
-      font-size: 1.0625rem;
+    .skill-list dt {
+      color: var(--muted);
+      font-size: 0.8125rem;
       font-weight: 600;
-      line-height: 1.3;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      line-height: 1.8;
     }
 
-    .chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
-
-    .chips li {
-      padding: 0.35rem 0.8rem;
-      border-radius: 999px;
-      background: var(--bg);
+    .skill-list dd {
       font-size: 0.9375rem;
-      line-height: 1.4;
+      line-height: 1.55;
+    }
+
+    .skill-list abbr {
+      text-decoration: none;
+      cursor: help;
     }
 
     /* Navegação */
@@ -489,11 +554,41 @@
       border-bottom: 1px solid var(--line);
     }
 
-    .nav .wrap {
+    .nav .wrap-wide {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 0.5rem 2.5rem;
+    }
+
+    .brand {
+      padding-block: 1.25rem 0.9rem;
+      border-bottom: 4px solid transparent;
+      color: var(--ink);
+      font-family: var(--serif);
+      font-size: 1.125rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-decoration: none;
+    }
+
+    .brand:hover {
+      text-decoration: none;
+    }
+
+    @media (min-width: 820px) {
+      .nav .wrap-wide {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+      }
+
+      .brand {
+        justify-self: start;
+      }
+
+      .nav-tools {
+        justify-self: end;
+      }
     }
 
     .tabs {
@@ -816,32 +911,6 @@
       max-width: 7rem;
     }
 
-    /* Imagens laterais (só em telas largas) */
-    .margin-img {
-      display: none;
-    }
-
-    @media (min-width: 1400px) {
-      .margin-img {
-        display: block;
-        position: fixed;
-        top: 8rem;
-        width: min(20rem, calc((100vw - 64rem) / 2 - 2.5rem));
-        height: 22rem;
-        object-fit: cover;
-        border-radius: 8px;
-        opacity: 0.9;
-      }
-
-      .margin-left {
-        left: 1.5rem;
-      }
-
-      .margin-right {
-        right: 1.5rem;
-      }
-    }
-
     footer {
       position: sticky;
       bottom: 0;
@@ -1024,13 +1093,8 @@
       }
     }
 
-    /* Celular (telas estreitas): figura menor, botão do CV na largura toda,
-       links de perfil em grade 2 × 2 e cartões de competência com menos respiro */
+    /* Celular (telas estreitas): botão do CV na largura toda e links de perfil em grade 2 × 2 */
     @media (max-width: 599px) {
-      .descent svg {
-        max-width: 17rem;
-      }
-
       .cv .btn {
         width: 100%;
         justify-content: center;
@@ -1041,17 +1105,18 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 0.75rem 1rem;
       }
-
-      .skill-group {
-        padding: 1.25rem;
-      }
     }
 
     /* Celular: abas roláveis na horizontal e rodapé fora do modo fixo (não afeta telas ≥ 820px) */
     @media (max-width: 819px) {
-      .nav .wrap {
+      .nav .wrap-wide {
         flex-wrap: nowrap;
         gap: 0.75rem;
+      }
+
+      /* No celular o espaço do menu fica para as abas */
+      .brand {
+        display: none;
       }
 
       .tabs {
@@ -1103,14 +1168,10 @@
 </head>
 
 <body>
-  <img class="margin-img margin-left" src="img/vrp-rotas.svg" width="360" height="400" loading="lazy"
-    alt="Rotas de veículos partindo de um depósito central, cada rota em uma cor."
-    data-en-alt="Vehicle routes departing from a central depot, each route in a different color.">
-  <img class="margin-img margin-right" src="img/localizacao-alocacao.svg" width="360" height="400" loading="lazy"
-    alt="Rede com quatro facilidades e os pontos de demanda atendidos por cada uma."
-    data-en-alt="Network with four facilities and the demand points served by each one.">
   <nav class="nav" aria-label="Seções" data-en-aria-label="Sections">
-    <div class="wrap">
+    <div class="wrap-wide">
+      <a class="brand" href="#inicio" aria-label="Rudivan Barbosa — início"
+        data-en-aria-label="Rudivan Barbosa — home">RB</a>
       <div class="tabs" id="tabs">
         <a href="#inicio" data-tab="inicio" data-en="Home">Início</a>
         <a href="#academico" data-tab="academico" data-en="Education">Formação</a>
@@ -1139,13 +1200,51 @@
     </div>
   </nav>
 
-  <main class="wrap">
+  <main>
 
-    <div class="tab" id="inicio">
+    <div class="tab home wrap-wide" id="inicio">
+      <header>
+        <h1 class="sr-only">Rudivan Barbosa</h1>
+        <div class="art">
+          <img src="img/vrp-rotas.svg" width="360" height="400"
+            alt="Rotas de veículos partindo de um depósito central, cada rota em uma cor."
+            data-en-alt="Vehicle routes departing from a central depot, each route in a different color.">
+          <figure class="descent">
+            <svg viewBox="43 56 374 288" role="img"
+              aria-label="Curvas de nível elípticas em torno de um ponto de mínimo, com uma trajetória em zigue-zague que converge para esse ponto."
+              data-en-aria-label="Elliptical level curves around a minimum point, with a zigzag trajectory converging to that point.">
+              <g transform="translate(230 200) rotate(-28)">
+                <ellipse class="contour" rx="19.8" ry="12" />
+                <ellipse class="contour" rx="47.9" ry="29" />
+                <ellipse class="contour" rx="79.2" ry="48" />
+                <ellipse class="contour" rx="115.5" ry="70" />
+                <ellipse class="contour" rx="156.8" ry="95" />
+                <ellipse class="contour" rx="199.7" ry="121" />
+                <polyline class="path" pathLength="1"
+                  points="-150,70 -77.3,-22.4 -30.7,14.3 -15.8,-4.6 -6.3,2.9 -3.2,-0.9 -1.3,0.6 -0.7,-0.2 -0.3,0.1 0,0" />
+                <circle class="dot" style="--d:0.3s" cx="-150" cy="70" r="3.4" />
+                <circle class="dot" style="--d:1.57s" cx="-77.3" cy="-22.4" r="3.4" />
+                <circle class="dot" style="--d:2.21s" cx="-30.7" cy="14.3" r="3.4" />
+                <circle class="dot" style="--d:2.46s" cx="-15.8" cy="-4.6" r="3" />
+                <circle class="dot" style="--d:2.59s" cx="-6.3" cy="2.9" r="2.6" />
+                <circle class="min" r="5" />
+              </g>
+              <text class="minlabel" x="243" y="184">x*</text>
+            </svg>
+          </figure>
+          <img src="img/localizacao-alocacao.svg" width="360" height="400"
+            alt="Rede com quatro facilidades e os pontos de demanda atendidos por cada uma."
+            data-en-alt="Network with four facilities and the demand points served by each one.">
+        </div>
+        <div class="rule">
+          <span data-en="Mathematical optimization · Operations research">Otimização matemática · Pesquisa operacional</span>
+          <span data-en="Brazil">Brasil</span>
+        </div>
+      </header>
 
-      <header class="hero">
+      <div class="intro">
+        <p class="objective"><b>min f(x)</b><span data-en="s.t. better business decisions">s.a. decisões de negócio melhores</span></p>
         <div>
-          <h1><span>Rudivan</span><span>Barbosa</span></h1>
           <p class="role" data-en="Applying mathematical optimization to make better business decisions.">Aplicando
             otimização matemática para tomar melhores decisões de negócio.</p>
           <p class="lead"
@@ -1217,91 +1316,35 @@
               </a>
             </div>
           </div>
-        </div>
 
-        <figure class="descent">
-          <svg viewBox="0 0 440 400" role="img"
-            aria-label="Curvas de nível elípticas em torno de um ponto de mínimo, com uma trajetória em zigue-zague que converge para esse ponto."
-            data-en-aria-label="Elliptical level curves around a minimum point, with a zigzag trajectory converging to that point.">
-            <g transform="translate(230 200) rotate(-28)">
-              <ellipse class="contour" rx="19.8" ry="12" />
-              <ellipse class="contour" rx="47.9" ry="29" />
-              <ellipse class="contour" rx="79.2" ry="48" />
-              <ellipse class="contour" rx="115.5" ry="70" />
-              <ellipse class="contour" rx="156.8" ry="95" />
-              <ellipse class="contour" rx="199.7" ry="121" />
-              <polyline class="path" pathLength="1"
-                points="-150,70 -77.3,-22.4 -30.7,14.3 -15.8,-4.6 -6.3,2.9 -3.2,-0.9 -1.3,0.6 -0.7,-0.2 -0.3,0.1 0,0" />
-              <circle class="dot" style="--d:0.3s" cx="-150" cy="70" r="3.4" />
-              <circle class="dot" style="--d:1.57s" cx="-77.3" cy="-22.4" r="3.4" />
-              <circle class="dot" style="--d:2.21s" cx="-30.7" cy="14.3" r="3.4" />
-              <circle class="dot" style="--d:2.46s" cx="-15.8" cy="-4.6" r="3" />
-              <circle class="dot" style="--d:2.59s" cx="-6.3" cy="2.9" r="2.6" />
-              <circle class="min" r="5" />
-            </g>
-            <text class="minlabel" x="243" y="184">x*</text>
-          </svg>
-        </figure>
-      </header>
-
-      <section>
-        <h2 data-en="Technical skills">Competências técnicas</h2>
-        <div class="skills">
-          <div class="skill-col">
-            <div class="skill-group">
-              <h3 data-en="Problem classes">Classes de problemas</h3>
-              <ul class="chips" role="list">
-                <li data-en="Linear programming">Programação linear</li>
-                <li data-en="Integer programming">Programação inteira</li>
-                <li data-en="Nonlinear programming">Programação não linear</li>
-                <li data-en="Multi-objective optimization">Otimização multiobjetivo</li>
-              </ul>
+          <h2 class="sr-only" data-en="Technical skills">Competências técnicas</h2>
+          <dl class="skill-list">
+            <div>
+              <dt data-en="Problems">Problemas</dt>
+              <dd data-en="Linear, integer and nonlinear programming, and multi-objective optimization">Programação linear, inteira, não linear e otimização multiobjetivo</dd>
             </div>
-            <div class="skill-group">
-              <h3 data-en="Solution methods">Métodos de solução</h3>
-              <ul class="chips" role="list">
-                <li data-en="Dynamic programming">Programação dinâmica</li>
-                <li data-en="Dantzig-Wolfe decomposition&amp;nbsp;/ Column generation">Dantzig-Wolfe&nbsp;/ Geração de colunas</li>
-              </ul>
+            <div>
+              <dt data-en="Methods">Métodos</dt>
+              <dd data-en="Dynamic programming and Dantzig-Wolfe decomposition&amp;nbsp;/ column generation">Programação dinâmica e Dantzig-Wolfe&nbsp;/ geração de colunas</dd>
             </div>
-          </div>
-          <div class="skill-col">
-            <div class="skill-group">
-              <h3 data-en="Metaheuristics">Meta-heurísticas</h3>
-              <ul class="chips" role="list">
-                <li>Genetic Algorithm</li>
-                <li>Greedy Randomized Adaptive Search Procedure</li>
-                <li>Variable Neighborhood Search</li>
-                <li>Iterated Local Search</li>
-                <li>Tabu Search</li>
-              </ul>
+            <div>
+              <dt data-en="Metaheuristics">Meta-heurísticas</dt>
+              <dd><abbr title="Genetic Algorithm">GA</abbr>, <abbr title="Greedy Randomized Adaptive Search Procedure">GRASP</abbr>, <abbr title="Variable Neighborhood Search">VNS</abbr>, <abbr title="Iterated Local Search">ILS</abbr> <span data-en="and">e</span> Tabu Search</dd>
             </div>
-            <div class="skill-group">
-              <h3 data-en="Programming languages">Linguagens de programação</h3>
-              <ul class="chips" role="list">
-                <li>C++</li>
-                <li>C</li>
-                <li>Python</li>
-              </ul>
+            <div>
+              <dt data-en="Languages">Linguagens</dt>
+              <dd>C++, C <span data-en="and">e</span> Python</dd>
             </div>
-          </div>
-          <div class="skill-group skill-wide">
-            <h3 data-en="Solvers and modeling">Solvers e modelagem</h3>
-            <ul class="chips" role="list">
-              <li>Gurobi</li>
-              <li>CPLEX</li>
-              <li>CONOPT</li>
-              <li>Knitro</li>
-              <li data-en="Hexaly (formerly LocalSolver)">Hexaly (ex-LocalSolver)</li>
-              <li>AMPL</li>
-              <li>IBM Concert Technology</li>
-            </ul>
-          </div>
+            <div>
+              <dt>Solvers</dt>
+              <dd>Gurobi, CPLEX, CONOPT, Knitro, <span data-en="Hexaly (formerly LocalSolver)">Hexaly (ex-LocalSolver)</span>, AMPL <span data-en="and">e</span> IBM Concert Technology</dd>
+            </div>
+          </dl>
         </div>
-      </section>
+      </div>
     </div>
 
-    <div class="tab" id="academico" hidden>
+    <div class="tab wrap" id="academico" hidden>
       <section class="work">
         <h2 data-en="Academic">Acadêmico</h2>
         <div class="job">
@@ -1478,7 +1521,7 @@
       </section>
     </div>
 
-    <div class="tab" id="profissional" hidden>
+    <div class="tab wrap" id="profissional" hidden>
       <section class="work">
         <h2 data-en="Professional experience">Atuação profissional</h2>
         <div class="job">
@@ -1577,7 +1620,7 @@
       </section>
     </div>
 
-    <div class="tab" id="artigos" hidden>
+    <div class="tab wrap" id="artigos" hidden>
       <section>
         <h2 data-en="Published papers">Artigos publicados</h2>
         <ol class="pubs body">
@@ -1672,7 +1715,7 @@
   </button>
 
   <footer>
-    <div class="wrap footer-row">
+    <div class="wrap-wide footer-row">
       <span>© 2026 Rudivan Barbosa</span>
       <span class="footer-motto" lang="la">Nil satis nisi optimum</span>
       <div class="contact">
@@ -1924,7 +1967,7 @@
         svgImgs.forEach(function (img) {
           var orig = img.dataset.src || (img.dataset.src = img.getAttribute('src'));
           if (!differs) { if (img.getAttribute('src') !== orig) img.src = orig; return; }
-          // imagens laterais ocultas nesta largura de tela não são baixadas à toa
+          // figuras ocultas nesta largura de tela (celular) não são baixadas à toa
           if (getComputedStyle(img).display === 'none') return;
           themedSrc(orig, forced === 'dark').then(function (url) {
             // ignora se o tema mudou de novo enquanto o arquivo carregava
@@ -1934,8 +1977,8 @@
       }
       if (mq.addEventListener) {
         mq.addEventListener('change', applyImgTheme);
-        // quando a tela fica larga o bastante para mostrar as imagens laterais
-        window.matchMedia('(min-width: 1400px)').addEventListener('change', applyImgTheme);
+        // quando a tela fica larga o bastante para mostrar as figuras da faixa do Início
+        window.matchMedia('(min-width: 820px)').addEventListener('change', applyImgTheme);
       }
       applyImgTheme();
 
