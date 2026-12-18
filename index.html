@@ -617,33 +617,28 @@
 
     .nav-tools {
       display: flex;
+      align-items: center;
       gap: 0.5rem;
       margin-left: auto;
     }
 
-    /* Idioma: BR | EN, com o idioma ativo destacado */
+    /* Idioma: bandeiras do Brasil e dos EUA, com o idioma ativo destacado */
     .lang-switch {
       display: inline-flex;
-      height: 2.25rem;
+      height: 1.75rem;
       border: 1px solid var(--line);
-      border-radius: 8px;
+      border-radius: 7px;
     }
 
     .lang-switch button {
       position: relative;
       isolation: isolate;
       overflow: hidden;
-      min-width: 2.6rem;
-      padding: 0 0.65rem;
+      width: 2.3rem;
+      padding: 0;
       border: 0;
-      border-radius: 7px 0 0 7px;
+      border-radius: 6px 0 0 6px;
       background: transparent;
-      color: #fff;
-      font: inherit;
-      font-size: 0.8125rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-shadow: 0 0 2px rgba(0, 0, 0, 0.9), 0 1px 3px rgba(0, 0, 0, 0.7);
       cursor: pointer;
     }
 
@@ -668,7 +663,7 @@
 
     .lang-switch button+button {
       border-left: 1px solid var(--line);
-      border-radius: 0 7px 7px 0;
+      border-radius: 0 6px 6px 0;
     }
 
     .lang-switch button:hover::before {
@@ -1210,9 +1205,9 @@
       <div class="nav-tools">
         <div class="lang-switch" role="group" aria-label="Idioma" data-en-aria-label="Language">
           <button type="button" data-lang="pt" lang="pt-BR" aria-pressed="true" aria-label="Português"
-            title="Português">BR</button>
+            title="Português"></button>
           <button type="button" data-lang="en" lang="en" aria-pressed="false" aria-label="English"
-            title="English">EN</button>
+            title="English"></button>
         </div>
         <button class="theme-toggle" type="button" aria-label="Alternar entre modo claro e escuro" title="Alternar tema"
           data-en-aria-label="Toggle between light and dark mode" data-en-title="Toggle theme">
@@ -1914,7 +1909,7 @@
         var text = titleEl.getAttribute(en ? 'data-en' : 'data-pt') + '   •   ';
         titlePos = (titlePos + 1) % text.length;
         document.title = text.slice(titlePos) + text.slice(0, titlePos);
-      }, 300);
+      }, 150);
 
       // Figura: descida mais íngreme com busca linear exata em f(x, y) = x²/A + y²,
       // cujas curvas de nível são as elipses desenhadas (rx/ry = 1,65, então A = 1,65²)
