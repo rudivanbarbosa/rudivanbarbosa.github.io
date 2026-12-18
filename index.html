@@ -630,16 +630,40 @@
     }
 
     .lang-switch button {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      min-width: 2.6rem;
       padding: 0 0.65rem;
       border: 0;
       border-radius: 7px 0 0 7px;
       background: transparent;
-      color: var(--muted);
+      color: #fff;
       font: inherit;
       font-size: 0.8125rem;
-      font-weight: 600;
+      font-weight: 700;
       letter-spacing: 0.04em;
+      text-shadow: 0 0 2px rgba(0, 0, 0, 0.9), 0 1px 3px rgba(0, 0, 0, 0.7);
       cursor: pointer;
+    }
+
+    /* Bandeira como fundo do botão: colorida no idioma ativo, apagada no outro */
+    .lang-switch button::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: center / cover no-repeat;
+      filter: grayscale(1) opacity(0.45);
+      transition: filter 0.15s;
+    }
+
+    .lang-switch button[data-lang="pt"]::before {
+      background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 14' preserveAspectRatio='none'><rect width='20' height='14' fill='%23009C3B'/><path d='M10 1.6 18.4 7 10 12.4 1.6 7z' fill='%23FFDF00'/><circle cx='10' cy='7' r='3.4' fill='%23002776'/><path d='M6.7 6.2Q10 5.4 13.3 7.6' stroke='%23fff' stroke-width='.6' fill='none'/></svg>");
+    }
+
+    .lang-switch button[data-lang="en"]::before {
+      background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 19 10' preserveAspectRatio='none'><rect width='19' height='10' fill='%23B22234'/><rect y='0.769' width='19' height='0.769' fill='%23fff'/><rect y='2.308' width='19' height='0.769' fill='%23fff'/><rect y='3.846' width='19' height='0.769' fill='%23fff'/><rect y='5.385' width='19' height='0.769' fill='%23fff'/><rect y='6.923' width='19' height='0.769' fill='%23fff'/><rect y='8.462' width='19' height='0.769' fill='%23fff'/><rect width='7.6' height='5.385' fill='%233C3B6E'/><circle cx='1.2' cy='1.1' r='.32' fill='%23fff'/><circle cx='2.7' cy='1.1' r='.32' fill='%23fff'/><circle cx='4.2' cy='1.1' r='.32' fill='%23fff'/><circle cx='5.7' cy='1.1' r='.32' fill='%23fff'/><circle cx='7.0' cy='1.1' r='.32' fill='%23fff'/><circle cx='1.2' cy='2.7' r='.32' fill='%23fff'/><circle cx='2.7' cy='2.7' r='.32' fill='%23fff'/><circle cx='4.2' cy='2.7' r='.32' fill='%23fff'/><circle cx='5.7' cy='2.7' r='.32' fill='%23fff'/><circle cx='1.2' cy='4.3' r='.32' fill='%23fff'/><circle cx='2.7' cy='4.3' r='.32' fill='%23fff'/><circle cx='4.2' cy='4.3' r='.32' fill='%23fff'/><circle cx='5.7' cy='4.3' r='.32' fill='%23fff'/><circle cx='7.0' cy='4.3' r='.32' fill='%23fff'/></svg>");
     }
 
     .lang-switch button+button {
@@ -647,13 +671,18 @@
       border-radius: 0 7px 7px 0;
     }
 
-    .lang-switch button:hover {
-      color: var(--ink);
+    .lang-switch button:hover::before {
+      filter: grayscale(0.3) opacity(0.8);
     }
 
-    .lang-switch button[aria-pressed="true"] {
-      background: var(--chip);
-      color: var(--ink);
+    .lang-switch button[aria-pressed="true"]::before {
+      filter: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .lang-switch button::before {
+        transition: none;
+      }
     }
 
     /* Foco pelo teclado nos botões, igual ao dos links */
